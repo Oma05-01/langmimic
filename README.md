@@ -55,3 +55,29 @@ cd mimic-avatar-router
 python -m venv venv
 source venv/bin/activate  # On Windows: venv\Scripts\activate
 pip install langchain-core langchain-google-genai python-dotenv
+```
+
+### 2. Environment Configuration
+Create a .env file in the root directory and add your API key:
+
+## Code snippet
+```GOOGLE_API_KEY="your_google_api_key_here"
+# Or OPENAI_API_KEY="sk-..." if using ChatOpenAI
+```
+
+## 3. Run the Execution Engine
+```Bash
+python main.py
+```
+
+## 🧪 Example Output
+**Scenario: Multi-Action Routing (Animation + Technical Query)**
+
+--- [USER INPUT]: 'Give me a warm smile and tell me if your digital doubles run in Unreal Engine 5!' ---
+[INTENT DETECTED]: Model triggered 2 tool call(s).
+ -> Routing to tool: 'trigger_avatar_gesture' | Arguments: {'gesture': 'warm_smile', 'duration_seconds': 3}
+ <- Tool output: WEBSOCKET_EMIT: Playing gesture 'warm_smile' for 3s.
+ -> Routing to tool: 'check_engine_compatibility' | Arguments: {'platform': 'Unreal Engine 5'}
+ <- Tool output: COMPATIBLE: Fully optimized real-time rigs available for Unreal Engine 5.
+
+[FINAL AVATAR RESPONSE]: I'm giving you a warm smile! And yes, our digital doubles are fully compatible and optimized for Unreal Engine 5.
